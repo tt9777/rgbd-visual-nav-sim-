@@ -1,0 +1,16 @@
+# 本项目自身的依赖。
+#
+# 注意：Isaac Sim / OmniGibson 不在这里 —— 它们不能用 pip 装进普通环境，
+# 必须按官方流程安装（见 README「环境准备」）。下面这些是在已经装好
+# OmniGibson 的 conda 环境里额外需要的包。
+#
+# 版本用下限而非精确锁定：Isaac Sim 会强行固定 numpy / pillow 等一批包的
+# 版本，写死上限会和它冲突。装的时候让 pip 沿用环境里已有的版本即可。
+
+ultralytics>=8.3.0      # YOLO 检测（首次运行会自动下载 yolov8n.pt）
+opencv-python>=4.8.0    # 画检测框、写 mp4、色图
+pillow>=10.0.0          # 中文字幕渲染（cv2.putText 无法渲染 CJK）
+numpy>=1.24.0           # Isaac Sim 环境里通常已装，此处仅声明依赖关系
+
+# 国内网络需要镜像，否则 pip 会超时：
+#   pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
